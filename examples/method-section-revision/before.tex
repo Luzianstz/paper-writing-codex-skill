@@ -1,0 +1,4 @@
+\section{Method}
+We use a dual-branch encoder for time-series classification. The first branch gets the raw signal and the second branch gets a smoothed version. Then the two outputs are added together and fed to a classifier. This design is good because one branch can keep local details and another branch can use the global trend. We also add a gate to combine the features, but the explanation here is not very clear and the order of the description is a little confusing. In practice the gate is computed from the concatenated branch outputs and then multiplied with the fused feature.
+
+Formally, let $x$ be the input sequence. We denote the raw branch feature as $h_r$ and the smoothed branch feature as $z_s$. The fused representation is written as $f = h_r + z_s$. Then we use a gate $g$ and get the final feature $g \odot f$. The classifier predicts the label from the final feature.

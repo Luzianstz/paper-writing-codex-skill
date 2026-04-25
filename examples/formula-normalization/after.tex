@@ -1,0 +1,8 @@
+\section{Training Objective}
+We optimize the model with a cross-entropy term and an alignment regularizer. For a minibatch, the final loss is
+\[
+\mathcal{L} = \mathcal{L}_{\mathrm{ce}}(y, \hat{y}) + \lambda \sum_i \|h_i - v_i\|_2.
+\]
+Here $\mathcal{L}_{\mathrm{ce}}$ denotes the cross-entropy loss. We use $h_i$ consistently for the encoded branch feature, matching the surrounding text and the implementation variable \texttt{feat\_i}.
+
+The objective encourages correct prediction while keeping aligned feature pairs close in representation space.

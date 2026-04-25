@@ -1,0 +1,4 @@
+interface:
+  display_name: "LaTeX Paper Revision"
+  short_description: "Minimal, compile-safe LaTeX paper revision"
+  default_prompt: "Use $paper-writing-codex-skill to revise a LaTeX paper section with minimal, compile-safe edits."

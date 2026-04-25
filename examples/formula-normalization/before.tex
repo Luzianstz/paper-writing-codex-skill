@@ -1,0 +1,8 @@
+\section{Training Objective}
+We optimize the model with cross entropy and alignment regularization. For a minibatch, the final loss is
+\[
+L = CE(y,\hat y) + \lambda \sum_i \|u_i-v_i\|_2.
+\]
+Here $CE()$ is the normal classification loss. We also write the branch feature as $h_i$ in some places and $z_i$ in other places, but both mean the encoded feature. The code implementation uses \texttt{feat\_i} for the same quantity.
+
+The objective encourages correct prediction and branch consistency.
